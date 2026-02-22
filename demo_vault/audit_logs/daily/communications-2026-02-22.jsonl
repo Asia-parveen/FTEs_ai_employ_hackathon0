@@ -1,0 +1,3 @@
+{"timestamp": "2026-02-22T22:57:09.472240", "event_type": "received", "communication_id": "COMM-3ef483a32b03", "client_id": "CLIENT-001", "category": "support", "priority": "normal", "status": "pending", "channel": "email"}
+{"timestamp": "2026-02-22T23:15:31.144728", "event_type": "received", "communication_id": "COMM-1d5f0f2c0030", "client_id": "CLIENT-001", "category": "support", "priority": "normal", "status": "pending", "channel": "email"}
+{"timestamp": "2026-02-22T23:35:41.614546", "event_type": "received", "communication_id": "COMM-14079a21399e", "client_id": "CLIENT-001", "category": "support", "priority": "normal", "status": "pending", "channel": "email"}

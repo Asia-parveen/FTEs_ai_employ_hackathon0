@@ -1,0 +1,2 @@
+{"timestamp": "2026-02-21T01:13:43.766462", "event_type": "created", "subscription_id": "SUB-b13ac2e37812", "client_id": "CLIENT-001", "plan_name": "Gold Tier Plan", "status": "active", "amount": "299.99"}
+{"timestamp": "2026-02-21T23:18:02.615069", "event_type": "created", "subscription_id": "SUB-fb3124650ab6", "client_id": "CLIENT-001", "plan_name": "Gold Tier Plan", "status": "active", "amount": "299.99"}

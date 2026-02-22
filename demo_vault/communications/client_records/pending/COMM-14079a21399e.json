@@ -1,0 +1,20 @@
+{
+  "communication_id": "COMM-14079a21399e",
+  "client_id": "CLIENT-001",
+  "channel": "email",
+  "direction": "inbound",
+  "category": "support",
+  "priority": "normal",
+  "status": "pending",
+  "subject": "Support request: API integration help needed",
+  "content": "We need help setting up the API integration with our CRM system.",
+  "timestamp": "2026-02-22T23:35:41.612535",
+  "escalation_level": 0,
+  "assigned_to": "",
+  "resolution_time": null,
+  "satisfaction_score": null,
+  "response_content": "",
+  "metadata": {},
+  "created_at": "2026-02-22T23:35:41.612535",
+  "updated_at": "2026-02-22T23:35:41.612535"
+}

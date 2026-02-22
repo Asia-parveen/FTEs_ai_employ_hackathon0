@@ -1,0 +1,14 @@
+{
+  "requestor": "system",
+  "approver": "manager",
+  "request_type": "financial",
+  "business_justification": "Invoice INV-235119ee3441 for Acme Corp requires manager-level approval (2000.00 USD)",
+  "risk_level": "low",
+  "required_approvals": 1,
+  "approval_id": "APR-dfbbcbe20d2d",
+  "status": "pending",
+  "financial_impact": "2000.00",
+  "requested_at": "2026-02-22T22:57:09.354849",
+  "expires_at": "2026-02-23T22:57:09.354853",
+  "approvals_received": []
+}

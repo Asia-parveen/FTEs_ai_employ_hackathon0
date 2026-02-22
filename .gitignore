@@ -1,0 +1,48 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+
+# Environment and credentials (NEVER commit these)
+.env
+credentials.json
+token.json
+.processed_emails.json
+.digital_fte.lock
+.handbook_warning
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Logs (local development only - vault logs are separate)
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Silver Tier Files
+.processed_whatsapp.json
+*_plan.md
+*.plan.md
+

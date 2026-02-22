@@ -1,0 +1,19 @@
+{
+  "client_id": "CLIENT-001",
+  "plan_id": "GOLD-PLAN",
+  "plan_name": "Gold Tier Plan",
+  "amount": "299.99",
+  "currency": "USD",
+  "billing_cycle": "monthly",
+  "start_date": "2026-02-21",
+  "next_billing_date": "2026-03-23",
+  "subscription_id": "SUB-fb3124650ab6",
+  "status": "active",
+  "end_date": null,
+  "auto_renew": true,
+  "cancelled_at": null,
+  "cancellation_reason": "",
+  "payment_method": "",
+  "created_at": "2026-02-21T23:18:02.614067",
+  "updated_at": "2026-02-21T23:18:02.614067"
+}

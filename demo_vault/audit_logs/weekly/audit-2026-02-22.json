@@ -1,0 +1,113 @@
+{
+  "period_start": "2026-02-15",
+  "period_end": "2026-02-22",
+  "generated_at": "2026-02-22T23:35:41.987631",
+  "overall_status": "critical",
+  "kpis": [
+    {
+      "name": "Total Invoiced",
+      "value": "10000.00",
+      "target": null,
+      "status": "ok",
+      "unit": "USD",
+      "details": ""
+    },
+    {
+      "name": "Total Collected",
+      "value": "9708.50",
+      "target": null,
+      "status": "ok",
+      "unit": "USD",
+      "details": ""
+    },
+    {
+      "name": "Collection Rate",
+      "value": "97.1",
+      "target": "80",
+      "status": "ok",
+      "unit": "%",
+      "details": ""
+    },
+    {
+      "name": "Overdue Invoices",
+      "value": 0,
+      "target": "0",
+      "status": "ok",
+      "unit": "",
+      "details": ""
+    },
+    {
+      "name": "Outstanding Amount",
+      "value": "10000.00",
+      "target": null,
+      "status": "ok",
+      "unit": "USD",
+      "details": ""
+    },
+    {
+      "name": "Failed Payments",
+      "value": 0,
+      "target": "0",
+      "status": "ok",
+      "unit": "",
+      "details": ""
+    },
+    {
+      "name": "Weekly Errors",
+      "value": 0,
+      "target": "<10",
+      "status": "ok",
+      "unit": "",
+      "details": ""
+    },
+    {
+      "name": "Escalations",
+      "value": 0,
+      "target": "<5",
+      "status": "ok",
+      "unit": "",
+      "details": ""
+    },
+    {
+      "name": "Mode Transitions",
+      "value": 0,
+      "target": "0",
+      "status": "ok",
+      "unit": "",
+      "details": ""
+    },
+    {
+      "name": "Pending Approvals",
+      "value": 5,
+      "target": "<5",
+      "status": "warning",
+      "unit": "",
+      "details": ""
+    },
+    {
+      "name": "Fraud Alerts",
+      "value": 4,
+      "target": "0",
+      "status": "critical",
+      "unit": "",
+      "details": ""
+    }
+  ],
+  "warnings": [],
+  "waste_detections": [],
+  "compliance_checks": [
+    {
+      "check": "Transaction ID Completeness",
+      "result": "5/5 completed payments have transaction IDs",
+      "passed": true
+    },
+    {
+      "check": "Daily Audit Log Continuity",
+      "result": "2/7 days have audit logs",
+      "passed": false
+    }
+  ],
+  "recommendations": [
+    "Fraud alerts detected - review and resolve immediately"
+  ]
+}

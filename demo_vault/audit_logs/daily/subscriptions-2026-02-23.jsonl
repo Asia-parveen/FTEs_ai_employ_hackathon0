@@ -1,0 +1,5 @@
+{"timestamp": "2026-02-23T00:10:22.259742", "event_type": "created", "subscription_id": "SUB-d1fbb33eaa53", "client_id": "CLIENT-001", "plan_name": "Gold Tier Plan", "status": "active", "amount": "299.99"}
+{"timestamp": "2026-02-23T00:26:05.195678", "event_type": "created", "subscription_id": "SUB-27f826019650", "client_id": "CLIENT-001", "plan_name": "Gold Tier Plan", "status": "active", "amount": "299.99"}
+{"timestamp": "2026-02-23T01:16:41.911837", "event_type": "created", "subscription_id": "SUB-9d3a9d5f5cf2", "client_id": "CLIENT-001", "plan_name": "Gold Tier Plan", "status": "active", "amount": "299.99"}
+{"timestamp": "2026-02-23T01:18:54.179240", "event_type": "created", "subscription_id": "SUB-e270e08ed929", "client_id": "CLIENT-001", "plan_name": "Gold Tier Plan", "status": "active", "amount": "299.99"}
+{"timestamp": "2026-02-23T01:25:12.237460", "event_type": "created", "subscription_id": "SUB-ece75c4a5064", "client_id": "CLIENT-001", "plan_name": "Gold Tier Plan", "status": "active", "amount": "299.99"}

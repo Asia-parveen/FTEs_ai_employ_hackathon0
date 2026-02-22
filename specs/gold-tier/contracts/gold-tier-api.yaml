@@ -1,0 +1,1097 @@
+openapi: 3.0.3
+info:
+  title: Gold Tier AI Employee API
+  description: API for managing core business operations including client communications, invoicing, payments, social media marketing, subscription management, and accounting functions.
+  version: 1.0.0
+  contact:
+    name: Gold Tier AI Employee Support
+    email: support@gold-tier-ai-employee.com
+servers:
+  - url: https://api.gold-tier-ai-employee.com/v1
+    description: Production server
+  - url: https://staging-api.gold-tier-ai-employee.com/v1
+    description: Staging server
+
+paths:
+  /health:
+    get:
+      summary: Health check endpoint
+      description: Returns the health status of the Gold Tier AI Employee system
+      responses:
+        '200':
+          description: System is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [healthy, degraded, unhealthy]
+                  timestamp:
+                    type: string
+                    format: date-time
+                  uptime:
+                    type: number
+                    description: Uptime in seconds
+                  mode:
+                    $ref: '#/components/schemas/OperationalMode'
+        '503':
+          description: System is unhealthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /mode:
+    get:
+      summary: Get current operational mode
+      description: Returns the current operational mode of the system
+      responses:
+        '200':
+          description: Current operational mode
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationalMode'
+    post:
+      summary: Set operational mode
+      description: Changes the operational mode of the system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mode:
+                  $ref: '#/components/schemas/OperationalMode'
+                reason:
+                  type: string
+                  description: Reason for mode change
+      responses:
+        '200':
+          description: Mode changed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationalMode'
+        '400':
+          description: Invalid mode requested
+        '403':
+          description: Insufficient permissions to change mode
+
+  /invoices:
+    get:
+      summary: List invoices
+      description: Retrieve a paginated list of invoices with optional filters
+      parameters:
+        - name: status
+          in: query
+          description: Filter by invoice status
+          schema:
+            $ref: '#/components/schemas/InvoiceStatus'
+        - name: client_id
+          in: query
+          description: Filter by client ID
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: List of invoices
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Invoice'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '400':
+          description: Invalid parameters
+    post:
+      summary: Create invoice
+      description: Create a new invoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInvoiceRequest'
+      responses:
+        '201':
+          description: Invoice created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '400':
+          description: Invalid invoice data
+        '403':
+          description: Insufficient permissions
+
+  /invoices/{invoiceId}:
+    get:
+      summary: Get invoice by ID
+      description: Retrieve a specific invoice by its ID
+      parameters:
+        - name: invoiceId
+          in: path
+          required: true
+          description: Invoice ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Invoice details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '404':
+          description: Invoice not found
+    put:
+      summary: Update invoice
+      description: Update an existing invoice
+      parameters:
+        - name: invoiceId
+          in: path
+          required: true
+          description: Invoice ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateInvoiceRequest'
+      responses:
+        '200':
+          description: Invoice updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '400':
+          description: Invalid invoice data
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Invoice not found
+
+  /payments:
+    get:
+      summary: List payments
+      description: Retrieve a paginated list of payments with optional filters
+      parameters:
+        - name: status
+          in: query
+          description: Filter by payment status
+          schema:
+            $ref: '#/components/schemas/PaymentStatus'
+        - name: invoice_id
+          in: query
+          description: Filter by invoice ID
+          schema:
+            type: string
+        - name: client_id
+          in: query
+          description: Filter by client ID
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: List of payments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Payment'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+    post:
+      summary: Create payment
+      description: Process a new payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+      responses:
+        '201':
+          description: Payment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          description: Invalid payment data
+        '403':
+          description: Insufficient permissions for this operation amount
+
+  /subscriptions:
+    get:
+      summary: List subscriptions
+      description: Retrieve a paginated list of subscriptions with optional filters
+      parameters:
+        - name: status
+          in: query
+          description: Filter by subscription status
+          schema:
+            $ref: '#/components/schemas/SubscriptionStatus'
+        - name: client_id
+          in: query
+          description: Filter by client ID
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: List of subscriptions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Subscription'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+    post:
+      summary: Create subscription
+      description: Create a new subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSubscriptionRequest'
+      responses:
+        '201':
+          description: Subscription created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+        '400':
+          description: Invalid subscription data
+        '403':
+          description: Insufficient permissions
+
+  /communications:
+    get:
+      summary: List communications
+      description: Retrieve a paginated list of communications with optional filters
+      parameters:
+        - name: channel
+          in: query
+          description: Filter by communication channel
+          schema:
+            $ref: '#/components/schemas/ChannelType'
+        - name: direction
+          in: query
+          description: Filter by communication direction
+          schema:
+            $ref: '#/components/schemas/DirectionType'
+        - name: client_id
+          in: query
+          description: Filter by client ID
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: List of communications
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Communication'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+  /approvals:
+    get:
+      summary: List pending approvals
+      description: Retrieve a paginated list of pending approvals
+      parameters:
+        - name: request_type
+          in: query
+          description: Filter by approval request type
+          schema:
+            $ref: '#/components/schemas/RequestType'
+        - name: risk_level
+          in: query
+          description: Filter by risk level
+          schema:
+            $ref: '#/components/schemas/RiskLevel'
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: List of pending approvals
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Approval'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+    post:
+      summary: Request approval
+      description: Submit a new approval request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateApprovalRequest'
+      responses:
+        '201':
+          description: Approval request submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Approval'
+        '400':
+          description: Invalid approval request data
+
+  /approvals/{approvalId}:
+    get:
+      summary: Get approval by ID
+      description: Retrieve a specific approval request by its ID
+      parameters:
+        - name: approvalId
+          in: path
+          required: true
+          description: Approval ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Approval details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Approval'
+        '404':
+          description: Approval not found
+    put:
+      summary: Update approval status
+      description: Approve or reject an approval request
+      parameters:
+        - name: approvalId
+          in: path
+          required: true
+          description: Approval ID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action:
+                  type: string
+                  enum: [approve, reject]
+                comment:
+                  type: string
+                  description: Optional comment for the action
+      responses:
+        '200':
+          description: Approval updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Approval'
+        '400':
+          description: Invalid action
+        '403':
+          description: Insufficient permissions to approve
+        '404':
+          description: Approval not found
+
+components:
+  schemas:
+    OperationalMode:
+      type: string
+      enum: [NORMAL, DEGRADED, SAFE_MODE, PAUSED, RECOVERY]
+      description: The operational mode of the system
+
+    InvoiceStatus:
+      type: string
+      enum: [draft, sent, paid, overdue, cancelled, disputed]
+      description: Status of an invoice
+
+    PaymentStatus:
+      type: string
+      enum: [pending, processing, completed, failed, refunded, cancelled]
+      description: Status of a payment
+
+    SubscriptionStatus:
+      type: string
+      enum: [active, trial, suspended, cancelled, expired]
+      description: Status of a subscription
+
+    ChannelType:
+      type: string
+      enum: [email, phone, chat, social_media, other]
+      description: Communication channel type
+
+    DirectionType:
+      type: string
+      enum: [inbound, outbound]
+      description: Direction of communication
+
+    RequestType:
+      type: string
+      enum: [financial, operational, policy]
+      description: Type of request requiring approval
+
+    RiskLevel:
+      type: string
+      enum: [low, medium, high]
+      description: Risk level of the request
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        totalPages:
+          type: integer
+
+    Invoice:
+      type: object
+      required:
+        - invoice_id
+        - client_id
+        - client_name
+        - amount
+        - currency
+        - due_date
+        - issue_date
+        - status
+        - created_at
+        - updated_at
+        - total_amount
+      properties:
+        invoice_id:
+          type: string
+          description: Unique identifier for the invoice
+        client_id:
+          type: string
+          description: Reference to client
+        client_name:
+          type: string
+          description: Client name for display
+        amount:
+          type: number
+          format: decimal
+          description: Total invoice amount
+        currency:
+          type: string
+          description: Currency code (USD, EUR, etc.)
+        due_date:
+          type: string
+          format: date
+          description: Payment due date
+        issue_date:
+          type: string
+          format: date
+          description: Invoice issue date
+        status:
+          $ref: '#/components/schemas/InvoiceStatus'
+        payment_terms:
+          type: string
+          description: Payment terms (e.g., Net 30)
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp of creation
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp of last update
+        last_reminder_sent:
+          type: string
+          format: date-time
+          description: Last reminder notification sent
+        line_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineItem'
+        tax_amount:
+          type: number
+          format: decimal
+          description: Calculated tax amount
+        total_amount:
+          type: number
+          format: decimal
+          description: Final total including taxes
+        notes:
+          type: string
+          description: Additional notes
+        payment_reference:
+          type: string
+          description: Reference for payment tracking
+
+    LineItem:
+      type: object
+      required:
+        - item_id
+        - description
+        - quantity
+        - unit_price
+        - total_amount
+      properties:
+        item_id:
+          type: string
+          description: Unique identifier for the line item
+        description:
+          type: string
+          description: Description of the item
+        quantity:
+          type: integer
+          description: Quantity of the item
+        unit_price:
+          type: number
+          format: decimal
+          description: Unit price of the item
+        total_amount:
+          type: number
+          format: decimal
+          description: Total amount for this line item
+
+    Payment:
+      type: object
+      required:
+        - payment_id
+        - invoice_id
+        - client_id
+        - amount
+        - method
+        - status
+        - processed_by
+      properties:
+        payment_id:
+          type: string
+          description: Unique identifier for the payment
+        invoice_id:
+          type: string
+          description: Reference to associated invoice
+        client_id:
+          type: string
+          description: Reference to client
+        amount:
+          type: number
+          format: decimal
+          description: Payment amount
+        currency:
+          type: string
+          description: Currency code
+        method:
+          type: string
+          enum: [credit_card, bank_transfer, paypal, check, other]
+          description: Payment method
+        status:
+          $ref: '#/components/schemas/PaymentStatus'
+        transaction_id:
+          type: string
+          description: External transaction identifier
+        gateway_response:
+          type: string
+          description: Response from payment gateway
+        processed_at:
+          type: string
+          format: date-time
+          description: When payment was processed
+        processed_by:
+          type: string
+          description: Who/what processed the payment
+        refunded_at:
+          type: string
+          format: date-time
+          description: When refunded (if applicable)
+        refund_reason:
+          type: string
+          description: Reason for refund (if applicable)
+        fee_amount:
+          type: number
+          format: decimal
+          description: Processing fees
+        net_amount:
+          type: number
+          format: decimal
+          description: Amount after fees
+
+    Subscription:
+      type: object
+      required:
+        - subscription_id
+        - client_id
+        - plan_id
+        - plan_name
+        - status
+        - start_date
+        - next_billing_date
+        - billing_cycle
+        - amount
+        - currency
+        - auto_renew
+        - created_at
+        - updated_at
+      properties:
+        subscription_id:
+          type: string
+          description: Unique identifier for subscription
+        client_id:
+          type: string
+          description: Reference to client
+        plan_id:
+          type: string
+          description: Reference to subscription plan
+        plan_name:
+          type: string
+          description: Name of the subscription plan
+        status:
+          $ref: '#/components/schemas/SubscriptionStatus'
+        start_date:
+          type: string
+          format: date
+          description: When subscription started
+        next_billing_date:
+          type: string
+          format: date
+          description: Next scheduled billing date
+        end_date:
+          type: string
+          format: date
+          description: End date (if applicable)
+        billing_cycle:
+          type: string
+          enum: [monthly, quarterly, annually]
+          description: Billing cycle
+        amount:
+          type: number
+          format: decimal
+          description: Billing amount
+        currency:
+          type: string
+          description: Currency code
+        auto_renew:
+          type: boolean
+          description: Whether subscription auto-renew
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp of creation
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp of last update
+        cancelled_at:
+          type: string
+          format: date-time
+          description: When cancelled (if applicable)
+        cancellation_reason:
+          type: string
+          description: Reason for cancellation
+        payment_method:
+          type: string
+          description: Payment method used
+
+    Communication:
+      type: object
+      required:
+        - communication_id
+        - client_id
+        - channel
+        - direction
+        - category
+        - priority
+        - status
+        - subject
+        - content
+        - timestamp
+      properties:
+        communication_id:
+          type: string
+          description: Unique identifier for communication
+        client_id:
+          type: string
+          description: Reference to client
+        channel:
+          $ref: '#/components/schemas/ChannelType'
+        direction:
+          $ref: '#/components/schemas/DirectionType'
+        category:
+          type: string
+          enum: [general, support, sales, complaint, feedback]
+          description: Category of communication
+        priority:
+          type: string
+          enum: [low, normal, high, urgent]
+          description: Priority of communication
+        status:
+          type: string
+          enum: [received, pending, in_progress, completed, escalated]
+          description: Status of communication
+        subject:
+          type: string
+          description: Subject of communication
+        content:
+          type: string
+          description: Content of communication
+        timestamp:
+          type: string
+          format: date-time
+          description: When communication occurred
+        escalation_level:
+          type: integer
+          description: Current escalation level
+        assigned_to:
+          type: string
+          description: Who is handling the communication
+        resolution_time:
+          type: string
+          description: Duration for resolution
+        satisfaction_score:
+          type: integer
+          description: Satisfaction rating (if applicable)
+
+    Approval:
+      type: object
+      required:
+        - approval_id
+        - requestor
+        - approver
+        - request_type
+        - business_justification
+        - risk_level
+        - required_approvals
+        - requested_at
+        - expires_at
+        - status
+      properties:
+        approval_id:
+          type: string
+          description: Unique identifier for approval
+        requestor:
+          type: string
+          description: Who requested the approval
+        approver:
+          type: string
+          description: Who should approve
+        request_type:
+          $ref: '#/components/schemas/RequestType'
+        business_justification:
+          type: string
+          description: Justification for the request
+        financial_impact:
+          type: number
+          format: decimal
+          description: Financial impact amount
+        risk_level:
+          $ref: '#/components/schemas/RiskLevel'
+        required_approvals:
+          type: integer
+          description: Number of approvals needed
+        requested_at:
+          type: string
+          format: date-time
+          description: When request was made
+        expires_at:
+          type: string
+          format: date-time
+          description: When approval expires
+        status:
+          type: string
+          enum: [pending, approved, rejected, expired]
+          description: Current status of approval
+        approvals_received:
+          type: array
+          items:
+            type: object
+            properties:
+              approver_id:
+                type: string
+              approval_time:
+                type: string
+                format: date-time
+              comments:
+                type: string
+
+    CreateInvoiceRequest:
+      type: object
+      required:
+        - client_id
+        - client_name
+        - amount
+        - currency
+        - due_date
+        - line_items
+      properties:
+        client_id:
+          type: string
+          description: Reference to client
+        client_name:
+          type: string
+          description: Client name for display
+        amount:
+          type: number
+          format: decimal
+          description: Total invoice amount
+        currency:
+          type: string
+          description: Currency code
+        due_date:
+          type: string
+          format: date
+          description: Payment due date
+        payment_terms:
+          type: string
+          description: Payment terms
+        line_items:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/LineItem'
+        notes:
+          type: string
+          description: Additional notes
+
+    UpdateInvoiceRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/InvoiceStatus'
+        notes:
+          type: string
+          description: Additional notes
+
+    CreatePaymentRequest:
+      type: object
+      required:
+        - invoice_id
+        - client_id
+        - amount
+        - method
+      properties:
+        invoice_id:
+          type: string
+          description: Reference to associated invoice
+        client_id:
+          type: string
+          description: Reference to client
+        amount:
+          type: number
+          format: decimal
+          description: Payment amount
+        currency:
+          type: string
+          description: Currency code (defaults to invoice currency)
+        method:
+          type: string
+          enum: [credit_card, bank_transfer, paypal, check, other]
+          description: Payment method
+        transaction_id:
+          type: string
+          description: External transaction identifier (optional for some methods)
+
+    CreateSubscriptionRequest:
+      type: object
+      required:
+        - client_id
+        - plan_id
+        - plan_name
+        - billing_cycle
+        - amount
+        - currency
+        - auto_renew
+      properties:
+        client_id:
+          type: string
+          description: Reference to client
+        plan_id:
+          type: string
+          description: Reference to subscription plan
+        plan_name:
+          type: string
+          description: Name of the subscription plan
+        start_date:
+          type: string
+          format: date
+          description: Start date (defaults to today)
+        billing_cycle:
+          type: string
+          enum: [monthly, quarterly, annually]
+          description: Billing cycle
+        amount:
+          type: number
+          format: decimal
+          description: Billing amount
+        currency:
+          type: string
+          description: Currency code
+        auto_renew:
+          type: boolean
+          description: Whether subscription auto-renew
+        payment_method:
+          type: string
+          description: Payment method to use
+
+    CreateApprovalRequest:
+      type: object
+      required:
+        - requestor
+        - approver
+        - request_type
+        - business_justification
+        - risk_level
+      properties:
+        requestor:
+          type: string
+          description: Who requested the approval
+        approver:
+          type: string
+          description: Who should approve
+        request_type:
+          $ref: '#/components/schemas/RequestType'
+        business_justification:
+          type: string
+          description: Justification for the request
+        financial_impact:
+          type: number
+          format: decimal
+          description: Financial impact amount
+        risk_level:
+          $ref: '#/components/schemas/RiskLevel'
+        required_approvals:
+          type: integer
+          default: 1
+          description: Number of approvals needed
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [unhealthy]
+        timestamp:
+          type: string
+          format: date-time
+        error:
+          type: string
+          description: Error message if unhealthy
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - BearerAuth: []
+
+tags:
+  - name: Health
+    description: Health check and system status
+  - name: Mode
+    description: Operational mode management
+  - name: Invoices
+    description: Invoice management
+  - name: Payments
+    description: Payment processing
+  - name: Subscriptions
+    description: Subscription management
+  - name: Communications
+    description: Client communication management
+  - name: Approvals
+    description: Human-in-the-loop approval system

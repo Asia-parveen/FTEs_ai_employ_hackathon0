@@ -1,0 +1,2 @@
+{"timestamp": "2026-02-21T01:13:43.736756", "event_type": "received", "communication_id": "COMM-b5dc34c88eae", "client_id": "CLIENT-001", "category": "support", "priority": "normal", "status": "pending", "channel": "email"}
+{"timestamp": "2026-02-21T23:18:02.601059", "event_type": "received", "communication_id": "COMM-1b2df3e4276e", "client_id": "CLIENT-001", "category": "support", "priority": "normal", "status": "pending", "channel": "email"}
