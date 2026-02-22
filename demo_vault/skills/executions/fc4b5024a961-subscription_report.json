@@ -1,0 +1,21 @@
+{
+  "skill_name": "subscription_report",
+  "status": "success",
+  "data": {
+    "stats": {
+      "active": 11,
+      "trial": 0,
+      "suspended": 0,
+      "cancelled": 0,
+      "expired": 0,
+      "mrr": "3299.89"
+    },
+    "mrr": "3299.89",
+    "churn_indicators": 0
+  },
+  "error": null,
+  "execution_id": "fc4b5024a961",
+  "started_at": "2026-02-23T02:35:35.147000",
+  "completed_at": "2026-02-23T02:35:35.152001",
+  "duration_ms": 5.001
+}

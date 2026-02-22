@@ -1,0 +1,14 @@
+{
+  "skill_name": "invoice_report",
+  "status": "success",
+  "data": {
+    "outstanding_total": "26000.00",
+    "overdue_count": 0,
+    "overdue_invoices": []
+  },
+  "error": null,
+  "execution_id": "20b008288e6f",
+  "started_at": "2026-02-23T02:47:53.487604",
+  "completed_at": "2026-02-23T02:47:53.498588",
+  "duration_ms": 10.984
+}

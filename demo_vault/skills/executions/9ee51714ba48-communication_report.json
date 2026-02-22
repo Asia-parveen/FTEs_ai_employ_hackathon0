@@ -1,0 +1,19 @@
+{
+  "skill_name": "communication_report",
+  "status": "success",
+  "data": {
+    "stats": {
+      "received": 0,
+      "pending": 11,
+      "in_progress": 0,
+      "completed": 0,
+      "escalated": 0
+    },
+    "escalated_count": 0
+  },
+  "error": null,
+  "execution_id": "9ee51714ba48",
+  "started_at": "2026-02-23T02:35:35.144991",
+  "completed_at": "2026-02-23T02:35:35.145994",
+  "duration_ms": 1.003
+}

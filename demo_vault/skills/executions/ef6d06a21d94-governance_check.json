@@ -1,0 +1,15 @@
+{
+  "skill_name": "governance_check",
+  "status": "success",
+  "data": {
+    "daily_exposure": "0.00",
+    "exposure_utilization_pct": 0.0,
+    "daily_limit": "100000.00",
+    "auto_approve_limit": "500.00"
+  },
+  "error": null,
+  "execution_id": "ef6d06a21d94",
+  "started_at": "2026-02-23T03:02:39.580154",
+  "completed_at": "2026-02-23T03:02:39.581138",
+  "duration_ms": 0.9840000000000001
+}

@@ -1,12 +1,12 @@
 {
   "period_start": "2026-02-16",
   "period_end": "2026-02-23",
-  "generated_at": "2026-02-23T01:25:12.542588",
+  "generated_at": "2026-02-23T03:02:39.602149",
   "overall_status": "critical",
   "kpis": [
     {
       "name": "Total Invoiced",
-      "value": "20000.00",
+      "value": "28000.00",
       "target": null,
       "status": "ok",
       "unit": "USD",
@@ -14,7 +14,7 @@
     },
     {
       "name": "Total Collected",
-      "value": "19417.00",
+      "value": "27183.80",
       "target": null,
       "status": "ok",
       "unit": "USD",
@@ -38,7 +38,7 @@
     },
     {
       "name": "Outstanding Amount",
-      "value": "20000.00",
+      "value": "28000.00",
       "target": null,
       "status": "ok",
       "unit": "USD",
@@ -78,7 +78,7 @@
     },
     {
       "name": "Pending Approvals",
-      "value": 10,
+      "value": 14,
       "target": "<5",
       "status": "warning",
       "unit": "",
@@ -86,7 +86,7 @@
     },
     {
       "name": "Fraud Alerts",
-      "value": 9,
+      "value": 13,
       "target": "0",
       "status": "critical",
       "unit": "",
@@ -98,7 +98,7 @@
   "compliance_checks": [
     {
       "check": "Transaction ID Completeness",
-      "result": "10/10 completed payments have transaction IDs",
+      "result": "14/14 completed payments have transaction IDs",
       "passed": true
     },
     {

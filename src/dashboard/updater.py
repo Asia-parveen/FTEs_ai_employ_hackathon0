@@ -21,6 +21,7 @@ STATUS_THEME = {
 def update_dashboard(
     vault_path: str | Path,
     tracker_path: str | Path | None = None,
+    include_gold: bool = True,
 ) -> Path:
     """
     Regenerate Dashboard.md with current status.
@@ -28,6 +29,7 @@ def update_dashboard(
     Args:
         vault_path: Path to vault root
         tracker_path: Path to .processed_emails.json
+        include_gold: If True, append Gold Tier panels (default: True)
 
     Returns:
         Path to updated Dashboard.md
@@ -42,6 +44,16 @@ def update_dashboard(
 
     # Generate content
     content = generate_dashboard_content(counts, activity, health)
+
+    # Append Gold Tier panels if enabled
+    if include_gold:
+        try:
+            from .gold_panels import generate_gold_panels
+            gold_content = generate_gold_panels(vault_path)
+            if gold_content:
+                content = content.rstrip() + "\n\n" + gold_content
+        except Exception:
+            pass  # Graceful fallback — Bronze dashboard still works
 
     # Write file
     dashboard_path.write_text(content, encoding="utf-8")

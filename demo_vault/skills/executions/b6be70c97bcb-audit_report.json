@@ -1,0 +1,15 @@
+{
+  "skill_name": "audit_report",
+  "status": "success",
+  "data": {
+    "overall_status": "critical",
+    "kpi_count": 11,
+    "warnings": 0,
+    "recommendations": 1
+  },
+  "error": null,
+  "execution_id": "b6be70c97bcb",
+  "started_at": "2026-02-23T02:35:35.153002",
+  "completed_at": "2026-02-23T02:35:35.169987",
+  "duration_ms": 16.985
+}

@@ -1,0 +1,12 @@
+{
+  "skill_name": "payment_report",
+  "status": "success",
+  "data": {
+    "total_collected": "21358.70"
+  },
+  "error": null,
+  "execution_id": "d1d6b6e1164d",
+  "started_at": "2026-02-23T02:35:35.140008",
+  "completed_at": "2026-02-23T02:35:35.143995",
+  "duration_ms": 3.987
+}

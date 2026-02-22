@@ -1,0 +1,18 @@
+{
+  "invoice_id": "INV-dbccf9d8d08d",
+  "client_id": "CLIENT-001",
+  "amount": "2000.00",
+  "currency": "USD",
+  "method": "bank_transfer",
+  "payment_id": "PAY-f99c4775592d",
+  "status": "completed",
+  "transaction_id": "TXN-DRY-PAY-f99c4775592d",
+  "gateway_response": "dry_run_success",
+  "processed_at": "2026-02-23T02:47:52.999627",
+  "processed_by": "payment_gateway",
+  "refunded_at": null,
+  "refund_reason": "",
+  "fee_amount": "58.30",
+  "net_amount": "1941.70",
+  "created_at": "2026-02-23T02:47:52.933411"
+}

@@ -371,7 +371,7 @@ def cmd_demo(args) -> int:
     print()
 
     # Step 1: Initialize vault
-    print("[1/8] Initializing vault...")
+    print("[1/10] Initializing vault...")
     from src.vault.init_vault import init_vault
     try:
         init_vault(vault_path)
@@ -381,7 +381,7 @@ def cmd_demo(args) -> int:
     print()
 
     # Step 2: Initialize operational modes
-    print("[2/8] Initializing operational modes...")
+    print("[2/10] Initializing operational modes...")
     from src.resilience.operational_modes import OperationalModeManager, OperationalMode
     mode_manager = OperationalModeManager(vault_path=vault_path)
     mode_status = mode_manager.get_status()
@@ -390,7 +390,7 @@ def cmd_demo(args) -> int:
     print()
 
     # Step 3: Create financial services
-    print("[3/8] Setting up financial services...")
+    print("[3/10] Setting up financial services...")
     from src.financial.invoice_service import InvoiceService
     from src.financial.payment_service import PaymentService, PaymentGateway
     from src.governance.financial_governance import FinancialGovernance
@@ -433,7 +433,7 @@ def cmd_demo(args) -> int:
     print()
 
     # Step 4: Communications
-    print("[4/8] Processing communications...")
+    print("[4/10] Processing communications...")
     from src.communications.communication_service import CommunicationService
     from src.communications.email_sender import EmailSender
     from src.models.communication import Channel
@@ -459,7 +459,7 @@ def cmd_demo(args) -> int:
     print()
 
     # Step 5: Subscriptions
-    print("[5/8] Managing subscriptions...")
+    print("[5/10] Managing subscriptions...")
     from src.subscriptions.subscription_service import SubscriptionService
     from src.models.financial import BillingCycle
 
@@ -487,7 +487,7 @@ def cmd_demo(args) -> int:
     print()
 
     # Step 6: Watchdog & escalation
-    print("[6/8] Initializing watchdog & escalation...")
+    print("[6/10] Initializing watchdog & escalation...")
     from src.watchdog.watchdog import Watchdog
     from src.resilience.escalation import EscalationManager
 
@@ -501,7 +501,7 @@ def cmd_demo(args) -> int:
     print()
 
     # Step 7: Orchestrator workflow
-    print("[7/8] Running orchestrator workflow...")
+    print("[7/10] Running orchestrator workflow...")
     from src.orchestrator.orchestrator import GoldTierOrchestrator
     from src.audit.audit_engine import AuditEngine
 
@@ -533,8 +533,59 @@ def cmd_demo(args) -> int:
         print(f"    {name}: {result}")
     print()
 
-    # Step 8: Audit report
-    print("[8/8] Generating audit report...")
+    # Step 8: Skill Engine
+    print("[8/10] Running Skill Engine...")
+    from src.skills.engine import SkillEngine
+    from src.skills.builtin_skills import register_builtin_skills
+
+    skill_engine = SkillEngine(vault_path=vault_path, mode_manager=mode_manager)
+    skill_count = register_builtin_skills(
+        skill_engine,
+        invoice_service=invoice_service,
+        payment_service=payment_service,
+        communication_service=comm_service,
+        subscription_service=sub_service,
+        audit_engine=audit_engine,
+        governance=governance,
+    )
+    print(f"  Registered skills: {skill_count}")
+    skill_results = skill_engine.execute_all()
+    success_count = sum(1 for r in skill_results if r.status.value == "success")
+    print(f"  Executed: {len(skill_results)} skills, {success_count} successful")
+    for r in skill_results:
+        status_icon = "OK" if r.status.value == "success" else "!!"
+        print(f"    [{status_icon}] {r.skill_name}: {r.status.value} ({r.duration_ms:.0f}ms)")
+    stats = skill_engine.get_stats()
+    print(f"  Execution log: {stats['total_executions']} records saved to vault")
+    print()
+
+    # Step 9: Social Media Agents (DEMO MODE)
+    print("[9/10] Running Social Media Agents (demo mode)...")
+    from src.social_agents.agents import SocialAgentManager
+    from src.social_media.social_media_governance import SocialMediaGovernance
+
+    social_gov = SocialMediaGovernance(vault_path=vault_path, mode_manager=mode_manager)
+    social_manager = SocialAgentManager(vault_path=vault_path, governance=social_gov)
+    agent_count = social_manager.register_defaults()
+    print(f"  Platform agents: {agent_count} ({', '.join(social_manager.platform_names)})")
+
+    # Demo posts with governance screening
+    demo_posts = [
+        ("twitter", "Excited to launch our Gold Tier AI Employee! Automating business ops with intelligence. #AI #Automation"),
+        ("linkedin", "We're proud to announce our Gold Tier AI Employee - a production-grade autonomous system handling invoicing, payments, subscriptions, audit, and client communications. Built with Python, powered by AI."),
+        ("instagram", "Meet our AI Employee - handling 12 modules autonomously! From invoices to audit reports. #GoldTier #AIEmployee #Automation #FutureOfWork"),
+    ]
+    for platform, content in demo_posts:
+        result = social_manager.post_to_platform(platform, content)
+        status_icon = "OK" if result.status.value == "published" else "!!"
+        print(f"    [{status_icon}] {platform}: {result.status.value} (id={result.post_id})")
+
+    social_stats = social_manager.get_all_stats()
+    print(f"  Published: {social_stats['summary']['total_published']}, Rejected: {social_stats['summary']['total_rejected']}")
+    print()
+
+    # Step 10: Audit report
+    print("[10/10] Generating audit report...")
     report = audit_engine.run_weekly_audit()
     print(f"  Status: {report.overall_status}")
     print(f"  KPIs: {len(report.kpis)}")
@@ -674,6 +725,45 @@ def cmd_gold_status(args) -> int:
     except Exception as e:
         modules["Social Media"] = {"status": f"ERROR: {e}"}
 
+    # 13. Skill Engine
+    try:
+        from src.skills.engine import SkillEngine
+        from src.skills.builtin_skills import register_builtin_skills
+        se = SkillEngine(vault_path=vault_path)
+        mock_inv = __import__("src.financial.invoice_service", fromlist=["InvoiceService"]).InvoiceService(vault_path=vault_path)
+        count = register_builtin_skills(se, invoice_service=mock_inv)
+        modules["Skill Engine"] = {
+            "status": "OK",
+            "detail": f"Engine + {count} builtin skills available",
+        }
+    except Exception as e:
+        modules["Skill Engine"] = {"status": f"ERROR: {e}"}
+
+    # 14. Social Media Agents
+    try:
+        from src.social_agents.agents import SocialAgentManager
+        sam = SocialAgentManager(vault_path=vault_path)
+        agent_count = sam.register_defaults()
+        modules["Social Agents"] = {
+            "status": "OK",
+            "detail": f"{agent_count} platforms (demo mode)",
+            "platforms": sam.platform_names,
+        }
+    except Exception as e:
+        modules["Social Agents"] = {"status": f"ERROR: {e}"}
+
+    # 15. Dashboard v2 (Gold Panels)
+    try:
+        from src.dashboard.gold_panels import generate_gold_panels
+        gold_content = generate_gold_panels(vault_path)
+        panel_count = gold_content.count("## ") if gold_content else 0
+        modules["Dashboard v2"] = {
+            "status": "OK",
+            "detail": f"{panel_count} Gold panels active",
+        }
+    except Exception as e:
+        modules["Dashboard v2"] = {"status": f"ERROR: {e}"}
+
     # Print module status
     print("Module Health:")
     ok_count = 0
@@ -699,6 +789,9 @@ def cmd_gold_status(args) -> int:
         ("Communications -> OperationalModes", True, "PROCESS_EMAILS capability check"),
         ("Subscriptions -> OperationalModes", True, "SUBSCRIPTION_BILLING capability check"),
         ("Financial Governance -> Invoices", True, "pre_invoice_check, exposure limits"),
+        ("Skill Engine -> All Services", True, "Wraps services as reusable skills"),
+        ("Social Agents -> Governance", True, "Governance screening before posting"),
+        ("Dashboard -> Gold Panels", True, "Auto-appends 7 Gold sections to Dashboard.md"),
     ]
     for name, wired, detail in integrations:
         icon = "OK" if wired else "!!"
